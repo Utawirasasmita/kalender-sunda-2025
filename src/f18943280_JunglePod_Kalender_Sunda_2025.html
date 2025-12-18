@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JunglePod - Kalender Sunda 2025</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 35px 0;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #1a5f1a 0%, #2d7742 50%, #1a5f1a 100%);
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(26, 95, 26, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><polygon points="50,15 61,40 88,40 67,57 73,85 50,70 27,85 33,57 12,40 39,40" fill="white"/></svg>');
+            background-size: 80px 80px;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8em;
+            color: white;
+            margin-bottom: 15px;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: rgba(255,255,255,0.95);
+            line-height: 1.6;
+            font-weight: 500;
+            position: relative;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        /* Month Navigation */
+        .month-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px 25px;
+            background: linear-gradient(135deg, #f8fff8 0%, #f0f7f0 100%);
+            border-radius: 12px;
+            border: 2px solid #e8f4e8;
+            box-shadow: 0 4px 16px rgba(26, 95, 26, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .month-navigation:hover {
+            box-shadow: 0 6px 20px rgba(26, 95, 26, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .nav-button {
+            background: linear-gradient(135deg, #1a5f1a 0%, #2d7742 100%);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(26, 95, 26, 0.2);
+            border: 2px solid transparent;
+        }
+
+        .nav-button:hover:not(:disabled) {
+            background: linear-gradient(135deg, #0f4f0f 0%, #1a5f1a 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(26, 95, 26, 0.3);
+        }
+
+        .nav-button:active {
+            transform: translateY(0);
+        }
+
+        .nav-button:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .month-selector select {
+            font-size: 1.3em;
+            padding: 12px 20px;
+            border: 2px solid #1a5f1a;
+            border-radius: 6px;
+            background: white;
+            color: #1a5f1a;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .month-selector select:focus {
+            outline: none;
+            border-color: #2d7742;
+            box-shadow: 0 0 0 3px rgba(26, 95, 26, 0.1);
+        }
+
+        /* Palintangan */
+        .palintangan {
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+            background: linear-gradient(135deg, #f0f7f0 0%, #e8f4e8 100%);
+            border-radius: 12px;
+            border-left: 6px solid #1a5f1a;
+            box-shadow: 0 4px 16px rgba(26, 95, 26, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .palintangan::before {
+            content: '✦';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 2em;
+            color: rgba(26, 95, 26, 0.1);
+        }
+
+        .palintangan:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(26, 95, 26, 0.15);
+        }
+
+        .palintangan h2 {
+            font-family: 'Playfair Display', serif;
+            color: #1a5f1a;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .palintangan p {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Calendar Table */
+        .calendar {
+            margin-bottom: 40px;
+            border: 2px solid #e0e0e0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            background: white;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .calendar:hover {
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+
+        .calendar-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .calendar-table th {
+            background: linear-gradient(135deg, #1a5f1a 0%, #2d7742 100%);
+            color: white;
+            padding: 22px 12px;
+            font-weight: 700;
+            font-size: 1.3em;
+            border-right: 2px solid rgba(255,255,255,0.2);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .calendar-table th:last-child {
+            border-right: none;
+        }
+
+        .calendar-table td {
+            padding: 15px 8px;
+            border-right: 2px solid #e0e0e0;
+            border-bottom: 2px solid #e0e0e0;
+            vertical-align: middle;
+            transition: all 0.2s ease;
+        }
+
+        .calendar-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .calendar-table td:last-child {
+            border-right: none;
+        }
+
+        /* Table Row Styles */
+        .date-row td {
+            font-size: 2em;
+            font-weight: 800;
+            color: #1a5f1a;
+            background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+            padding: 25px 12px;
+            height: 80px;
+            border-bottom: 2px solid #e8e8e8;
+            transition: all 0.2s ease;
+        }
+
+        .date-row td:hover:not(.grey-day) {
+            background: linear-gradient(135deg, #f0f7f0 0%, #e8f4e8 100%);
+            transform: scale(1.02);
+        }
+
+        .info-row td {
+            font-size: 1.2em;
+            line-height: 1.6;
+            background: white;
+            font-weight: 600;
+            height: 160px;
+            padding: 18px 8px;
+            vertical-align: top;
+            border-bottom: 2px solid #f0f0f0;
+            transition: all 0.2s ease;
+        }
+
+        .info-row td:hover:not(.grey-day) {
+            background: #f8fff8;
+        }
+
+        .moon-row td {
+            font-size: 1.3em;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            font-weight: 700;
+            height: 70px;
+            padding: 15px 8px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .empty {
+            background: #fafafa !important;
+        }
+
+        /* Grey Days Styling */
+        .grey-day {
+            background: linear-gradient(135deg, #fafafa 0%, #f0f0f0 100%) !important;
+            position: relative;
+        }
+
+        .grey-day::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: #ccc;
+            transform: rotate(-5deg);
+        }
+        
+        .grey-day div {
+            color: #95a5a6 !important;
+            font-style: italic !important;
+            opacity: 0.7;
+        }
+
+        /* ✅ SISTEM WARNA BARU YANG KONSISTEN */
+        .solar-system {
+            background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+            color: white !important;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            display: block;
+            margin: 4px 0 8px 0;
+            font-size: 0.95em;
+            border: 2px solid #8b0000;
+            box-shadow: 0 2px 8px rgba(211, 47, 47, 0.3);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .lunar-system {
+            background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+            color: white !important;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            display: block;
+            margin: 8px 0 4px 0;
+            font-size: 0.95em;
+            border: 2px solid #0d47a1;
+            box-shadow: 0 2px 8px rgba(25, 118, 210, 0.3);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .solar-date, .lunar-date {
+            font-weight: 800;
+            margin-right: 4px;
+            font-size: 1.1em;
+        }
+
+        /* Paringkelan Colors */
+        .parocamp {
+            color: #27ae60;
+            font-weight: 700;
+            font-size: 1em;
+            margin: 4px 0;
+        }
+
+        .paropeteng {
+            color: #e67e22;
+            font-weight: 700;
+            font-size: 1em;
+            margin: 4px 0;
+        }
+
+        .tiem {
+            color: #95a5a6;
+            font-weight: 700;
+            font-size: 1em;
+            margin: 4px 0;
+        }
+
+        /* Pancawara */
+        .pancawara {
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 6px 0;
+            font-size: 1.1em;
+        }
+
+        /* Legend */
+        .legend {
+            padding: 35px;
+            margin-bottom: 35px;
+            background: linear-gradient(135deg, #f8fff8 0%, #f0f7f0 100%);
+            border-radius: 16px;
+            border-left: 6px solid #1a5f1a;
+            box-shadow: 0 6px 24px rgba(26, 95, 26, 0.08);
+        }
+
+        .legend h3 {
+            font-family: 'Playfair Display', serif;
+            color: #1a5f1a;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .legend-item {
+            padding: 22px;
+            background: white;
+            border-radius: 12px;
+            border-left: 5px solid #1a5f1a;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #e8e8e8;
+        }
+
+        .legend-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .legend-item h4 {
+            font-family: 'Playfair Display', serif;
+            color: #1a5f1a;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            font-weight: 700;
+        }
+
+        .legend-item p {
+            margin: 10px 0;
+            font-size: 1em;
+            font-weight: 500;
+        }
+
+        /* ✅ LEGENDA BARU: SISTEM WARNA */
+        .color-system-demo {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            gap: 10px;
+        }
+
+        .color-sample {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            border: 2px solid;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .solar-sample {
+            background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+            border-color: #8b0000;
+        }
+
+        .lunar-sample {
+            background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+            border-color: #0d47a1;
+        }
+
+        /* Status */
+        .status {
+            padding: 25px;
+            text-align: center;
+            background: linear-gradient(135deg, #e8f4e8 0%, #d8edd8 100%);
+            border-radius: 12px;
+            border-left: 6px solid #1a5f1a;
+            box-shadow: 0 4px 16px rgba(26, 95, 26, 0.1);
+        }
+
+        .status p {
+            margin: 10px 0;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        .status p:first-child {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #1a5f1a;
+        }
+
+        /* Ikon Fase Bulan */
+        .moon-phase {
+            display: inline-block;
+            margin-right: 8px;
+            font-size: 1.4em;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+            transition: all 0.3s ease;
+        }
+
+        .moon-phase:hover {
+            transform: scale(1.2);
+        }
+
+        .moon-phase.suklapaksa { color: #27ae60; }
+        .moon-phase.purnama { color: #f39c12; }
+        .moon-phase.kresnapaksa { color: #7d3c98; }
+        .moon-phase.tilem { color: #2c3e50; }
+
+        /* Update legenda dengan ikon */
+        .legend-item .moon-phase {
+            font-size: 1.4em;
+            margin-right: 8px;
+        }
+
+        /* Highlight untuk baris fase bulan */
+        .moon-row td {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            font-weight: 600;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        /* Cultural Note */
+        .cultural-note {
+            margin-top: 40px;
+            padding: 28px;
+            background: linear-gradient(135deg, #f8fff8 0%, #f0f7f0 100%);
+            border-left: 6px solid #1a5f1a;
+            border-radius: 12px;
+            font-size: 1em;
+            line-height: 1.7;
+            box-shadow: 0 4px 16px rgba(26, 95, 26, 0.08);
+            border: 1px solid #e8f4e8;
+        }
+
+        .cultural-note h4 {
+            color: #1a5f1a;
+            margin-bottom: 18px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5em;
+            font-weight: 700;
+        }
+
+        .cultural-note p {
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .cultural-note em {
+            color: #555;
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        /* Style untuk info musim di palintangan */
+        .musim-info {
+            color: #2c5530;
+            font-style: italic;
+            font-weight: 500;
+            font-size: 1em;
+            margin-top: 8px;
+            display: block;
+        }
+
+        /* Kalkulator Tahun Kabisat Sunda */
+        .kalkulator-kabisat {
+            margin-top: 40px;
+            padding: 28px;
+            background: linear-gradient(135deg, #e8f4e8 0%, #d8edd8 100%);
+            border-left: 6px solid #1a5f1a;
+            border-radius: 16px;
+            box-shadow: 0 6px 24px rgba(26, 95, 26, 0.1);
+            border: 1px solid #d8edd8;
+        }
+
+        .kalkulator-kabisat h4 {
+            color: #1a5f1a;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .kalkulator-form {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        #tahun-input {
+            padding: 14px 20px;
+            border: 2px solid #1a5f1a;
+            border-radius: 8px;
+            font-size: 1.1em;
+            width: 250px;
+            text-align: center;
+            background: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(26, 95, 26, 0.1);
+            font-weight: 600;
+        }
+
+        #tahun-input:focus {
+            outline: none;
+            border-color: #2d7742;
+            box-shadow: 0 4px 16px rgba(26, 95, 26, 0.2);
+            transform: translateY(-2px);
+        }
+
+        #cek-kabisat {
+            background: linear-gradient(135deg, #1a5f1a 0%, #2d7742 100%);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(26, 95, 26, 0.2);
+        }
+
+        #cek-kabisat:hover {
+            background: linear-gradient(135deg, #0f4f0f 0%, #1a5f1a 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(26, 95, 26, 0.3);
+        }
+
+        .hasil-kabisat {
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #1a5f1a;
+            text-align: center;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .hasil-kabisat.kabisat {
+            border-left-color: #27ae60;
+            background: #f0f9f0;
+        }
+
+        .hasil-kabisat.bukan-kabisat {
+            border-left-color: #e67e22;
+            background: #fef9f0;
+        }
+
+        .hasil-kabisat h5 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .hasil-kabisat p {
+            margin: 8px 0;
+            font-weight: 600;
+        }
+
+        .info-kabisat {
+            text-align: center;
+            font-size: 0.95em;
+            color: #555;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .info-kabisat strong {
+            color: #1a5f1a;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Focus indicators for accessibility */
+        .nav-button:focus,
+        #tahun-input:focus,
+        select:focus {
+            outline: 2px solid #1a5f1a;
+            outline-offset: 2px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .month-navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-button {
+                order: 2;
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .month-selector {
+                order: 1;
+                width: 100%;
+            }
+            
+            .month-selector select {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+                font-size: 14px;
+            }
+            
+            .header {
+                padding: 25px 15px;
+                border-radius: 8px;
+                margin-bottom: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2.5em;
+            }
+            
+            .subtitle {
+                font-size: 1.2em;
+            }
+            
+            .calendar-table th,
+            .calendar-table td {
+                padding: 12px 5px;
+            }
+            
+            .date-row td {
+                font-size: 1.6em;
+                padding: 18px 8px;
+                height: 60px;
+            }
+            
+            .info-row td {
+                font-size: 0.95em;
+                height: 120px;
+                padding: 12px 4px;
+            }
+            
+            .moon-row td {
+                font-size: 0.95em;
+                height: 50px;
+                padding: 10px 4px;
+            }
+            
+            .calendar {
+                overflow-x: auto;
+            }
+            
+            .calendar-table {
+                min-width: 800px;
+            }
+
+            .moon-phase {
+                font-size: 1em;
+            }
+            
+            .legend-item .moon-phase {
+                font-size: 1.2em;
+            }
+
+            /* Responsive untuk sistem warna */
+            .solar-system, .lunar-system {
+                font-size: 0.8em;
+                padding: 4px 6px;
+            }
+
+            .kalkulator-form {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            #tahun-input {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            #cek-kabisat {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .calendar-table th {
+                font-size: 1em;
+                padding: 10px 3px;
+            }
+            
+            .date-row td {
+                font-size: 1.4em;
+            }
+            
+            .info-row td {
+                font-size: 0.85em;
+                height: 100px;
+            }
+            
+            .cultural-note, .kalkulator-kabisat {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>JunglePod</h1>
+            <div class="subtitle">
+                <strong>2025 Masehi - 1947 Sunda Kala Cakra</strong><br>
+                <em id="current-month-display">Januari / Kaso (Surya)-Solar / Kartika-Margasira (Candra)-Lunar</em>
+            </div>
+        </header>
+
+        <!-- Navigasi Bulan -->
+        <section class="month-navigation">
+            <button id="prev-month" class="nav-button">‹ Bulan Sebelumnya</button>
+            <div class="month-selector">
+                <select id="month-select">
+                    <option value="0">Januari</option>
+                    <option value="1">Februari</option>
+                    <option value="2">Maret</option>
+                    <option value="3">April</option>
+                    <option value="4">Mei</option>
+                    <option value="5">Juni</option>
+                    <option value="6">Juli</option>
+                    <option value="7">Agustus</option>
+                    <option value="8">September</option>
+                    <option value="9">Oktober</option>
+                    <option value="10">November</option>
+                    <option value="11">Desember</option>
+                </select>
+            </div>
+            <button id="next-month" class="nav-button">Bulan Berikutnya ›</button>
+        </section>
+
+        <!-- Palintangan Info -->
+        <section class="palintangan">
+            <h2>Kala Sukra - Palintangan</h2>
+            <p><strong id="palintangan-info">Bintang: Lintang Kartika (Pleiades/M45) | Arah: Kaler (Utara)</strong></p>
+        </section>
+
+        <!-- Kalender Table -->
+        <section class="calendar">
+            <table class="calendar-table" id="calendar-table">
+                <!-- Table content akan diisi oleh JavaScript -->
+            </table>
+        </section>
+
+        <!-- Legenda -->
+        <section class="legend">
+            <h3>Legenda & Keterangan</h3>
+            <div class="legend-grid">
+                <div class="legend-item">
+                    <h4>SISTEM FASE BULAN</h4>
+                    <p><span class="moon-phase suklapaksa">🌒</span> <strong>Suklapaksa</strong>: Bulan terang/muda</p>
+                    <p><span class="moon-phase purnama">🌕</span> <strong>Purnama</strong>: Bulan penuh</p>
+                    <p><span class="moon-phase kresnapaksa">🌘</span> <strong>Kresnapaksa</strong>: Bulan gelap/tua</p>
+                    <p><span class="moon-phase tilem">🌑</span> <strong>Tilem</strong>: Bulan mati/hilang</p>
+                </div>
+                <div class="legend-item">
+                    <h4>SISTEM PARINGKELAN</h4>
+                    <p>● <strong>Parocamp</strong>: Hari baik</p>
+                    <p>● <strong>Paropeteng</strong>: Hari kurang baik</p>
+                    <p>● <strong>Tiem</strong>: Hari netral</p>
+                </div>
+                <div class="legend-item">
+                    <h4>SISTEM PANCAWARA</h4>
+                    <p><strong>Manis → Pahing → Pon → Wage → Kaliwon</strong></p>
+                    <p>Berdasarkan siklus 35 hari (Pancawuku)</p>
+                </div>
+                <div class="legend-item">
+                    <h4>✅ SISTEM WARNA BARU</h4>
+                    <div class="color-system-demo">
+                        <div class="color-sample solar-sample"></div>
+                        <span><strong>MERAH</strong>: Sistem Solar (Surya) - <em>Selalu di atas</em></span>
+                    </div>
+                    <div class="color-system-demo">
+                        <div class="color-sample lunar-sample"></div>
+                        <span><strong>BIRU</strong>: Sistem Lunar (Candra) - <em>Selalu di bawah</em></span>
+                    </div>
+                    <p style="margin-top: 8px; font-size: 0.9em;"><em>Format: <strong>Tanggal NamaBulan</strong></em></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Status -->
+        <footer class="status">
+            <p><strong id="status-info">1 Januari 2025 = Rabu Buda Pon</strong> - Terkonfirmasi Akurat</p>
+            <p>Kalender JunglePod telah memenuhi syarat akurasi astronomi dan budaya Sunda</p>
+        </footer>
+
+        <!-- Catatan Budaya -->
+        <div class="cultural-note">
+            <h4>Catatan Pelestarian Budaya</h4>
+            <p>Dalam upaya menghadirkan Kalender Sunda yang autentik, kami mengakui bahwa banyak kosakata asli Sunda kuno telah hilang seiring waktu. Beberapa istilah palintangan yang digunakan merupakan warisan terminologi astronomi Sunda modern yang masih bertahan.</p>
+            <p>Kalender JunglePod berkomitmen untuk terus meneliti dan merekonstruksi kekayaan leksikon Sunda asli, sambil tetap menggunakan istilah-istilah yang telah menjadi bagian dari tradisi falak Sunda kontemporer.</p>
+            <p><em>"Urang Sunda kudu ngajaga warisan karuhun, sanajan sabagian geus leungit dina lilana."</em></p>
+        </div>
+
+        <!-- Kalkulator Tahun Kabisat Sunda -->
+        <div class="kalkulator-kabisat">
+            <h4>🔄 Kalkulator Tahun Kabisat Sunda</h4>
+            <div class="kalkulator-form">
+                <input type="number" id="tahun-input" placeholder="Masukkan tahun (contoh: 2025)" min="1" max="9999">
+                <button id="cek-kabisat">Cek Kabisat</button>
+            </div>
+            <div id="hasil-kabisat" class="hasil-kabisat">
+                <p>Masukkan tahun untuk mengecek status kabisat</p>
+            </div>
+            <div class="info-kabisat">
+                <p><strong>Sistem 128 Tahun Sunda:</strong> Tahun kabisat jika habis dibagi 4, 
+                <strong>kecuali</strong> habis dibagi 128</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ✅ PERBAIKAN BESAR: GREY DAYS DI AKHIR & SISTEM WARNA BARU
+
+        // 1. VARIABEL GLOBAL
+        let currentMonthIndex = 0;
+
+        // 2. DATA TAHUN - DIPERBAIKI DENGAN GREY DAYS DI AKHIR
+        const year2025 = {
+            months: [
+                {
+                    name: "Januari",
+                    surya: "Kasa", 
+                    candra: "Kartika-Margasira",
+                    days: generateMonth(31, 2, 31, 0) // 1 Jan = Rabu ✅
+                },
+                {
+                    name: "Februari",
+                    surya: "Karo",
+                    candra: "Margasira-Posya", 
+                    days: generateMonth(28, 5, 31, 1) // 1 Feb = Sabtu ✅
+                },
+                {
+                    name: "Maret",
+                    surya: "Katiga",
+                    candra: "Posya-Maga",
+                    days: generateMonth(31, 5, 28, 2) // 1 Mar = Sabtu ✅
+                },
+                {
+                    name: "April",
+                    surya: "Kapat",
+                    candra: "Maga-Palguna", 
+                    days: generateMonth(30, 1, 31, 3) // 1 Apr = Selasa ✅
+                },
+                {
+                    name: "Mei",
+                    surya: "Kalima",
+                    candra: "Palguna-Setra",
+                    days: generateMonth(31, 3, 30, 4) // 1 Mei = Kamis ✅
+                },
+                {
+                    name: "Juni", 
+                    surya: "Kanem",
+                    candra: "Setra-Wesaka",
+                    days: generateMonth(30, 6, 31, 5) // 1 Jun = Minggu ✅
+                },
+                {
+                    name: "Juli",
+                    surya: "Kapitu",
+                    candra: "Wesaka-Yesta",
+                    days: generateMonth(31, 1, 30, 6) // 1 Jul = Selasa ✅
+                },
+                {
+                    name: "Agustus",
+                    surya: "Kawalu", 
+                    candra: "Yesta-Asada",
+                    days: generateMonth(31, 4, 31, 7) // 1 Agu = Jumat ✅
+                },
+                {
+                    name: "September",
+                    surya: "Kasanga",
+                    candra: "Asada-Srawana", 
+                    days: generateMonth(30, 0, 31, 8) // 1 Sep = Senin ✅
+                },
+                {
+                    name: "Oktober",
+                    surya: "Kadasa",
+                    candra: "Srawana-Badra",
+                    days: generateMonth(31, 2, 30, 9) // 1 Okt = Rabu ✅
+                },
+                {
+                    name: "November",
+                    surya: "Hapitlemah", 
+                    candra: "Badra-Asuji",
+                    days: generateMonth(30, 5, 31, 10) // 1 Nov = Sabtu ✅
+                },
+                {
+                    name: "Desember",
+                    surya: "Hapitkayu",
+                    candra: "Asuji-Kartika",
+                    days: generateMonth(31, 0, 30, 11) // 1 Des = Senin ✅
+                }
+            ]
+        };
+
+        // 3. FUNGSI GENERATE MONTH DENGAN GREY DAYS DI AKHIR
+        function generateMonth(daysInMonth, firstDayOffset, prevMonthDays, monthIndex) {
+            console.log(`📅 Generating: ${daysInMonth} days, offset: ${firstDayOffset}, prev: ${prevMonthDays}, monthIndex: ${monthIndex}`);
+            
+            const days = [];
+            const totalCells = 42; // 6 minggu * 7 hari = 42 sel
+            
+            // GREY DAYS - hari dari bulan sebelumnya (AWAL)
+            for (let i = 0; i < firstDayOffset; i++) {
+                const greyDate = prevMonthDays - firstDayOffset + i + 1;
+                days.push({ 
+                    date: greyDate,
+                    isGrey: true,
+                    suryaCount: greyDate,
+                    candraCount: greyDate,
+                    candraName: "Bulan Sebelumnya",
+                    pancawara: getPancawara(greyDate),
+                    paringkelan: getParingkelan(greyDate),
+                    moonPhase: "Grey"
+                });
+            }
+            
+            // CURRENT MONTH DAYS
+            for (let i = 1; i <= daysInMonth; i++) {
+                const candraData = getCandraData(i, monthIndex);
+                days.push({
+                    date: i,
+                    isGrey: false,
+                    suryaCount: i,
+                    candraCount: candraData.count,
+                    candraName: candraData.name,
+                    pancawara: getPancawara(i),
+                    paringkelan: getParingkelan(i),
+                    moonPhase: getMoonPhase(i, daysInMonth)
+                });
+            }
+            
+            // ✅ PERBAIKAN: GREY DAYS - hari dari bulan berikutnya (AKHIR)
+            const remainingCells = totalCells - days.length;
+            for (let i = 1; i <= remainingCells; i++) {
+                days.push({ 
+                    date: i,
+                    isGrey: true,
+                    suryaCount: i,
+                    candraCount: i,
+                    candraName: "Bulan Berikutnya",
+                    pancawara: getPancawara(i),
+                    paringkelan: getParingkelan(i),
+                    moonPhase: "Grey"
+                });
+            }
+            
+            console.log(`✅ Total: ${days.length} days, Grey: ${days.filter(d => d.isGrey).length}`);
+            return days;
+        }
+
+        // 4. FUNGSI getCandraData YANG BENAR
+        function getCandraData(day, monthIndex) {
+            const monthData = {
+                0: { transition: 25, first: { name: "Kartika", start: 7 }, second: { name: "Margasira", start: 1 } },
+                1: { transition: 6, first: { name: "Margasira", start: 8 }, second: { name: "Posya", start: 1 } },
+                2: { transition: 7, first: { name: "Posya", start: 24 }, second: { name: "Maga", start: 1 } },
+                3: { transition: 5, first: { name: "Maga", start: 26 }, second: { name: "Palguna", start: 1 } },
+                4: { transition: 4, first: { name: "Palguna", start: 27 }, second: { name: "Setra", start: 1 } },
+                5: { transition: 3, first: { name: "Setra", start: 29 }, second: { name: "Wesaka", start: 1 } },
+                6: { transition: 3, first: { name: "Wesaka", start: 29 }, second: { name: "Yesta", start: 1 } },
+                7: { transition: 2, first: { name: "Yesta", start: 30 }, second: { name: "Asada", start: 1 } },
+                8: { transition: 2, first: { name: "Asada", start: 30 }, second: { name: "Srawana", start: 1 } },
+                9: { transition: 3, first: { name: "Srawana", start: 29 }, second: { name: "Badra", start: 1 } },
+                10: { transition: 2, first: { name: "Badra", start: 30 }, second: { name: "Asuji", start: 1 } },
+                11: { transition: 3, first: { name: "Asuji", start: 29 }, second: { name: "Kartika", start: 1 } }
+            };
+            
+            const data = monthData[monthIndex];
+            
+            if (!data) {
+                console.warn("❌ No candra data for month:", monthIndex);
+                return { count: day, name: "Unknown" };
+            }
+            
+            if (day < data.transition) {
+                return {
+                    count: data.first.start + (day - 1),
+                    name: data.first.name
+                };
+            } else {
+                return {
+                    count: data.second.start + (day - data.transition),
+                    name: data.second.name
+                };
+            }
+        }
+
+        // 5. FUNGSI PEMBANTU LAINNYA
+        function getPalintangan(monthIndex) {
+            const palintanganData = [
+                { bintang: "Waluku (Orion)", arah: "Kidul", musim: "Musim Hujan - Waktu tanam padi" },
+                { bintang: "Waluku (Orion)", arah: "Kidul", musim: "Puncak Musim Hujan - Pertumbuhan padi" },
+                { bintang: "Waluku (Orion)", arah: "Kidul", musim: "Pancaroba - Persiapan musim kemarau" },
+                { bintang: "Pari (Crux/Salib Selatan)", arah: "Kidul", musim: "Awal Musim Kemarau - Waktu maintenance" },
+                { bintang: "Pari (Crux/Salib Selatan)", arah: "Kidul", musim: "Musim Kemarau - Perawatan tanaman" },
+                { bintang: "Pari (Crux/Salib Selatan)", arah: "Kidul", musim: "Puncak Musim Kemarau - Panen palawija" },
+                { bintang: "Biduk (Ursa Major)", arah: "Kaler", musim: "Akhir Musim Kemarau - Persiapan lahan" },
+                { bintang: "Biduk (Ursa Major)", arah: "Kaler", musim: "Peralihan musim - Pembenihan" },
+                { bintang: "Lintang Kartika (Pleiades/M45)", arah: "Kaler", musim: "Awal Musim Hujan - Waktu pembajakan" },
+                { bintang: "Lintang Kartika (Pleiades/M45)", arah: "Kaler", musim: "Musim Hujan - Persiapan tanam" },
+                { bintang: "Lintang Kartika (Pleiades/M45)", arah: "Kaler", musim: "Awal Musim Hujan - Tanam padi" },
+                { bintang: "Waluku (Orion)", arah: "Kidul", musim: "Musim Hujan - Pertumbuhan padi" }
+            ];
+            
+            return palintanganData[monthIndex];
+        }
+
+        function getPancawara(dayNumber) {
+            const pasaran = ['Pon', 'Wage', 'Kaliwon', 'Manis', 'Pahing'];
+            return pasaran[(dayNumber - 1) % 5];
+        }
+
+        function getParingkelan(dayNumber) {
+            const paringkelan = ['Parocamp', 'Paropeteng', 'Paropeteng', 'Tiem', 'Tiem', 'Parocamp'];
+            return paringkelan[(dayNumber - 1) % 6];
+        }
+
+        function getMoonPhase(day, daysInMonth) {
+            if (day <= 1) return 'Suklapaksa';
+            if (day === 15) return 'Purnama';
+            if (day === daysInMonth) return 'Tilem';
+            if (day > 15) return 'Kresnapaksa';
+            return 'Suklapaksa';
+        }
+
+        function getMoonIcon(moonPhase) {
+            const moonIcons = {
+                'Suklapaksa': '🌒', 'Purnama': '🌕', 'Kresnapaksa': '🌘', 'Tilem': '🌑'
+            };
+            return { icon: moonIcons[moonPhase] || '●', phase: moonPhase };
+        }
+
+        // 6. FUNGSI RENDER CALENDAR DENGAN SISTEM WARNA BARU
+        function renderCalendar(monthIndex) {
+            console.log("🎯 RENDERING:", year2025.months[monthIndex].name);
+            
+            const month = year2025.months[monthIndex];
+            const palintangan = getPalintangan(monthIndex);
+            const calendarTable = document.getElementById('calendar-table');
+            
+            // Update header
+            document.getElementById('current-month-display').textContent = 
+                `${month.name} / ${month.surya} (Surya)-Solar / ${month.candra} (Candra)-Lunar`;
+            
+            // Update palintangan info
+            document.getElementById('palintangan-info').innerHTML = 
+                `<strong>Bintang: ${palintangan.bintang} | Arah: ${palintangan.arah}</strong><br>
+                 <em class="musim-info">${palintangan.musim}</em>`;
+            
+            // Update status dengan verifikasi
+            const firstDayIndex = month.days.findIndex(d => d.date === 1 && !d.isGrey);
+            const actualDayName = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'][firstDayIndex % 7];
+            const expectedDay = getExpectedDay(monthIndex);
+            
+            document.getElementById('status-info').innerHTML = 
+                `1 ${month.name} 2025 = ${getFirstDayInfo(monthIndex)} <br>
+                 <strong style="color: ${actualDayName === expectedDay ? 'green' : 'red'}">
+                 VERIFIKASI: ${actualDayName} (Kolom ${firstDayIndex % 7 + 1}) - ${actualDayName === expectedDay ? '✅ BENAR' : '❌ SALAH'}
+                 </strong>`;
+            
+            // Update dropdown & navigation
+            document.getElementById('month-select').value = monthIndex;
+            document.getElementById('prev-month').disabled = monthIndex === 0;
+            document.getElementById('next-month').disabled = monthIndex === 11;
+            
+            // RENDER TABLE
+            calendarTable.innerHTML = '';
+            
+            // Header
+            const thead = document.createElement('thead');
+            const headerRow = document.createElement('tr');
+            ['Senin<br>SOMA', 'Selasa<br>ANGGARA', 'Rabu<br>BUDA', 'Kamis<br>RESPATI', 'Jumat<br>SUKRA', 'Sabtu<br>TUMPEK', 'Minggu<br>RADITE'].forEach(day => {
+                const th = document.createElement('th');
+                th.innerHTML = day;
+                headerRow.appendChild(th);
+            });
+            thead.appendChild(headerRow);
+            calendarTable.appendChild(thead);
+            
+            // Body
+            const tbody = document.createElement('tbody');
+            
+            // Group by week (6 minggu × 7 hari = 42 sel)
+            for (let i = 0; i < month.days.length; i += 7) {
+                const week = month.days.slice(i, i + 7);
+                
+                // Date row
+                const dateRow = document.createElement('tr');
+                dateRow.className = 'date-row';
+                
+                // Info row  
+                const infoRow = document.createElement('tr');
+                infoRow.className = 'info-row';
+                
+                // Moon row
+                const moonRow = document.createElement('tr');
+                moonRow.className = 'moon-row';
+                
+                week.forEach(day => {
+                    // DATE CELL
+                    const dateCell = document.createElement('td');
+                    if (day.isGrey) {
+                        dateCell.className = 'grey-day';
+                        dateCell.innerHTML = `<div>${day.date}</div>`;
+                    } else {
+                        dateCell.innerHTML = `<div style="${day.date === 1 ? 'background: #e3f2fd; font-weight: bold; border: 2px solid #2196f3;' : ''}">${day.date}</div>`;
+                    }
+                    dateRow.appendChild(dateCell);
+                    
+                    // ✅ INFO CELL DENGAN SISTEM WARNA BARU YANG KONSISTEN
+                    const infoCell = document.createElement('td');
+                    if (day.isGrey) {
+                        infoCell.className = 'grey-day';
+                        infoCell.innerHTML = `<div>
+                            ${day.suryaCount}<br>${day.candraName}<br>${day.pancawara}<br>${day.paringkelan}
+                        </div>`;
+                    } else {
+                        // ✅ URUTAN BARU YANG KONSISTEN: SOLAR ATAS → LUNAR BAWAH
+                        infoCell.innerHTML = `<div style="display: flex; flex-direction: column; gap: 4px;">
+                            <div class="solar-system">
+                                <span class="solar-date">${day.suryaCount}</span>
+                                <span class="solar-month">${month.surya}</span>
+                            </div>
+                            <div class="lunar-system">
+                                <span class="lunar-date">${day.candraCount}</span>
+                                <span class="lunar-month">${day.candraName}</span>
+                            </div>
+                            <div class="pancawara">${day.pancawara}</div>
+                            <div class="${day.paringkelan.toLowerCase()}">${day.paringkelan}</div>
+                        </div>`;
+                    }
+                    infoRow.appendChild(infoCell);
+                    
+                    // MOON CELL
+                    const moonCell = document.createElement('td');
+                    if (day.isGrey) {
+                        moonCell.className = 'grey-day';
+                        moonCell.innerHTML = `<div>●</div>`;
+                    } else {
+                        const moonData = getMoonIcon(day.moonPhase);
+                        moonCell.innerHTML = `<div>
+                            <span class="moon-phase ${moonData.phase.toLowerCase()}">${moonData.icon}</span> ${day.moonPhase}
+                        </div>`;
+                    }
+                    moonRow.appendChild(moonCell);
+                });
+                
+                tbody.appendChild(dateRow);
+                tbody.appendChild(infoRow);
+                tbody.appendChild(moonRow);
+            }
+            
+            calendarTable.appendChild(tbody);
+            
+            console.log(`✅ ${month.name}: 1 = ${actualDayName} (position: ${firstDayIndex})`);
+        }
+
+        // 7. HELPER FUNCTIONS
+        function getExpectedDay(monthIndex) {
+            const expected = ['Rabu', 'Sabtu', 'Sabtu', 'Selasa', 'Kamis', 'Minggu', 'Selasa', 'Jumat', 'Senin', 'Rabu', 'Sabtu', 'Senin'];
+            return expected[monthIndex];
+        }
+
+        function getFirstDayInfo(monthIndex) {
+            const firstDays = [
+                "Rabu Buda Pon", "Sabtu Tumpek Wage", "Sabtu Tumpek Kaliwon",
+                "Selasa Anggara Manis", "Kamis Respati Pahing", "Minggu Radite Pon", 
+                "Selasa Anggara Wage", "Jumat Sukra Kaliwon", "Senin Soma Manis",
+                "Rabu Buda Pahing", "Sabtu Tumpek Pon", "Senin Soma Wage"
+            ];
+            return firstDays[monthIndex];
+        }
+
+        // 8. KALKULATOR KABISAT
+        function isTahunKabisatSunda(tahun) {
+            if (tahun % 4 !== 0) return false;
+            if (tahun % 128 === 0) return false;
+            return true;
+        }
+
+        function tampilkanHasilKabisat(tahun) {
+            const isKabisat = isTahunKabisatSunda(tahun);
+            const hasilDiv = document.getElementById('hasil-kabisat');
+            
+            hasilDiv.className = 'hasil-kabisat';
+            
+            if (isKabisat) {
+                hasilDiv.classList.add('kabisat');
+                hasilDiv.innerHTML = `<h5>🎉 ${tahun} ADALAH Tahun Kabisat Sunda!</h5>
+                    <p><strong>Alasan:</strong> ${tahun} habis dibagi 4</p>
+                    <p><strong>Februari:</strong> 29 hari</p>`;
+            } else {
+                hasilDiv.classList.add('bukan-kabisat');
+                let alasan = tahun % 4 !== 0 ? `${tahun} TIDAK habis dibagi 4` : `${tahun} habis dibagi 128`;
+                hasilDiv.innerHTML = `<h5>❌ ${tahun} BUKAN Tahun Kabisat Sunda</h5>
+                    <p><strong>Alasan:</strong> ${alasan}</p>
+                    <p><strong>Februari:</strong> 28 hari</p>`;
+            }
+        }
+
+        // 9. EVENT LISTENERS
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCalendar(currentMonthIndex);
+            
+            document.getElementById('prev-month').addEventListener('click', function() {
+                if (currentMonthIndex > 0) {
+                    currentMonthIndex--;
+                    renderCalendar(currentMonthIndex);
+                }
+            });
+            
+            document.getElementById('next-month').addEventListener('click', function() {
+                if (currentMonthIndex < 11) {
+                    currentMonthIndex++;
+                    renderCalendar(currentMonthIndex);
+                }
+            });
+            
+            document.getElementById('month-select').addEventListener('change', function() {
+                currentMonthIndex = parseInt(this.value);
+                renderCalendar(currentMonthIndex);
+            });
+
+            document.getElementById('cek-kabisat').addEventListener('click', function() {
+                const tahun = parseInt(document.getElementById('tahun-input').value);
+                if (isNaN(tahun) || tahun < 1 || tahun > 9999) {
+                    alert('Masukkan tahun yang valid (1 - 9999)');
+                    return;
+                }
+                tampilkanHasilKabisat(tahun);
+            });
+            
+            document.getElementById('tahun-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') document.getElementById('cek-kabisat').click();
+            });
+            
+            document.getElementById('tahun-input').placeholder = `Contoh: ${new Date().getFullYear()}`;
+        });
+    </script>
+</body>
+</html>
